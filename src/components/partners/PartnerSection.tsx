@@ -112,6 +112,7 @@ export function PartnerSection({ partner, index, surface }: Props) {
             <AffiliateTermsAndConditions
               terms={partner.affiliate.terms}
               fullTermsUrl={partner.affiliate.fullTermsUrl}
+              brandColor={partner.affiliate.brandColor}
               onLight={onLight}
             />
           )}
@@ -245,7 +246,7 @@ function AffiliateBlock({
       />
 
       <div className="relative">
-        <p className={`flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.22em] ${captionColor}`}>
+        <p className={`flex items-center gap-2 font-display text-[12px] font-semibold uppercase tracking-[0.06em] ${captionColor}`}>
           <span aria-hidden className="text-[14px]">✦</span>
           Affiliate partnership
         </p>
@@ -285,16 +286,16 @@ function AffiliateBlock({
                 className={`group/code flex w-full items-center justify-between gap-4 rounded-2xl border ${codeCardBg} px-5 py-4 text-left transition-all duration-300 hover:-translate-y-0.5 md:px-6`}
               >
                 <div>
-                  <p className={`font-mono text-[11px] uppercase tracking-[0.22em] ${codeLabelColor}`}>
+                  <p className={`font-display text-[12px] font-medium ${codeLabelColor}`}>
                     Use this code at signup
                   </p>
-                  <p className={`mt-2 font-mono text-[22px] font-semibold tracking-[0.18em] md:text-[24px] ${codeValueColor}`}>
+                  <p className={`mt-1.5 font-mono text-[22px] font-semibold tracking-[0.04em] md:text-[24px] ${codeValueColor}`}>
                     {affiliate.promoCode}
                   </p>
                 </div>
                 <span
                   aria-live="polite"
-                  className={`shrink-0 font-mono text-[11px] uppercase tracking-[0.2em] ${codeLabelColor}`}
+                  className={`shrink-0 font-display text-[12px] font-medium ${codeLabelColor}`}
                 >
                   {copied ? "Copied ✓" : "Tap to copy"}
                 </span>
@@ -330,7 +331,7 @@ function AffiliateBlock({
           </div>
 
           <div>
-            <p className={`font-mono text-[11px] uppercase tracking-[0.22em] ${captionColor}`}>
+            <p className={`font-display text-[12px] font-semibold uppercase tracking-[0.06em] ${captionColor}`}>
               How to redeem
             </p>
             <ol className="relative mt-5 space-y-5">
@@ -341,7 +342,7 @@ function AffiliateBlock({
               {affiliate.steps.map((step, i) => (
                 <li key={i} className="relative flex gap-4">
                   <span
-                    className={`relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-mono text-[12px] font-semibold ${stepBubble}`}
+                    className={`relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-display text-[13px] font-semibold ${stepBubble}`}
                   >
                     {i + 1}
                   </span>
@@ -366,7 +367,7 @@ function AffiliateBlock({
               !
             </span>
             <p
-              className={`font-mono text-[12px] font-semibold uppercase tracking-[0.22em] ${brand ? "" : captionColor}`}
+              className={`font-display text-[12px] font-semibold uppercase tracking-[0.06em] ${brand ? "" : captionColor}`}
               style={brand ? brandLabelStyle : undefined}
             >
               Important disclosures

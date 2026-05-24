@@ -153,16 +153,16 @@ export function PromoCodeModal({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.97 }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 w-full max-w-md overflow-hidden rounded-[20px] border border-white/10 bg-starry-mid shadow-[0_30px_80px_-30px_rgba(0,0,0,0.85)]"
+            className="relative z-10 w-full max-w-lg overflow-hidden rounded-[20px] border border-white/10 bg-starry-mid shadow-[0_30px_80px_-30px_rgba(0,0,0,0.85)]"
           >
             <div className="flex items-start justify-between gap-3 px-6 pt-6">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-starry-blue-light">
+                <p className="text-[12px] font-semibold uppercase tracking-[0.06em] text-starry-blue-light">
                   {partnerName} signup
                 </p>
                 <h2
                   id="promo-modal-title"
-                  className="mt-1 font-display text-[22px] font-semibold leading-tight text-ink-primary"
+                  className="mt-1.5 font-display text-[22px] font-semibold leading-tight text-ink-primary"
                 >
                   Don&apos;t miss out on your reward!
                 </h2>
@@ -201,11 +201,11 @@ export function PromoCodeModal({
               )}
 
               <div className="mt-5 flex flex-wrap items-center gap-2 rounded-xl border border-white/10 bg-starry-deep/40 px-4 py-3">
-                <span className="font-mono text-[13px] uppercase tracking-[0.14em] text-ink-muted">
+                <span className="text-[14px] font-medium text-ink-muted">
                   Promo Code:
                 </span>
                 <span
-                  className="font-mono text-[16px] font-semibold tracking-[0.14em] text-ink-primary"
+                  className="text-[17px] font-semibold tracking-[0.04em] text-ink-primary"
                   style={codeColorStyle}
                 >
                   {promoCode}
@@ -214,7 +214,7 @@ export function PromoCodeModal({
                   type="button"
                   onClick={handleInlineCopy}
                   aria-label={`Copy promo code ${promoCode}`}
-                  className="ml-auto inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[11px] font-mono uppercase tracking-[0.18em] text-starry-blue-light transition-colors hover:bg-white/5"
+                  className="ml-auto inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[12px] font-medium text-starry-blue-light transition-colors hover:bg-white/5"
                 >
                   <svg
                     width="13"
@@ -240,7 +240,7 @@ export function PromoCodeModal({
                 <button
                   type="button"
                   onClick={handleManual}
-                  className="inline-flex h-11 w-full items-center justify-center rounded-full border border-white/15 px-5 text-[15px] font-medium text-ink-primary transition-colors hover:border-white/35 hover:bg-white/5 sm:w-auto"
+                  className="inline-flex h-11 w-full items-center justify-center whitespace-nowrap rounded-full border border-white/15 px-5 text-[15px] font-medium text-ink-primary transition-colors hover:border-white/35 hover:bg-white/5 sm:w-auto"
                 >
                   I&apos;ll enter it manually
                 </button>
@@ -249,7 +249,7 @@ export function PromoCodeModal({
                   onClick={handleCopyAndContinue}
                   style={primaryStyle}
                   className={
-                    "group/cta inline-flex h-11 w-full items-center justify-center gap-2 rounded-full px-5 text-[15px] font-medium transition-all duration-200 hover:-translate-y-[1px] sm:w-auto " +
+                    "group/cta inline-flex h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 text-[15px] font-medium transition-all duration-200 hover:-translate-y-[1px] sm:w-auto " +
                     (brandColor
                       ? "text-white hover:brightness-110"
                       : "bg-starry-violet-deep text-white shadow-[0_8px_24px_-8px_rgba(76,63,224,0.55)] hover:bg-starry-violet hover:shadow-[0_12px_30px_-10px_rgba(107,91,255,0.65)]")

@@ -95,12 +95,13 @@ export const partners: Partner[] = [
         "Enter the promo code STARRYTRADER1.",
         "Make a qualifying deposit after the promo code has been entered.",
       ],
+      // Compliance / risk posture for StarryTrader as a platform — independent of any specific
+      // offer. Offer mechanics (eligibility, validity, regional availability, change-of-terms)
+      // live in `terms[]` below to avoid duplication.
       disclaimers: [
         "Affiliate disclosure: StarryTrader receives compensation from Moomoo when users open and fund an account through this link. This does not change the terms or pricing offered to you, and it helps keep StarryTrader's education free.",
         "Education only, not financial advice: StarryTrader is an education platform and is not a registered investment advisor. Nothing here is investment, tax, or legal advice.",
-        "Promo terms: Eligibility, qualifying-deposit thresholds, and reward amounts are set by Moomoo and may change at any time. Refer to Moomoo's current terms before opening an account.",
         "Risk warning: All investing carries risk of loss, including loss of principal. Past performance does not indicate future results.",
-        "Regional availability: Moomoo's brokerage services and this promotion may not be available in every country or region. Check Moomoo's site for availability where you live.",
       ],
       // TODO(verify): the bullets below are best-effort placeholders modelled on the SingSaver
       // offer pattern. Confirm exact dates, eligibility, stackability rules, and the canonical
