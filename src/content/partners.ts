@@ -57,6 +57,10 @@ export type Partner = {
     terms?: string[];
     /** Optional canonical URL to the partner's full T&Cs page. */
     fullTermsUrl?: string;
+    /** Optional secondary line shown inside the promo-code reminder modal,
+     *  used to surface the user reward (e.g. "Up to S$100 in NVDA stock").
+     *  Kept generic so we don't disclose internal CPS rates here. */
+    rewardCopy?: string;
   };
   /** Intrinsic pixel dimensions of the logo file. Required so next/image
    *  preserves the correct aspect ratio (declaring wrong dims squashes
@@ -87,33 +91,38 @@ export const partners: Partner[] = [
       url: "https://start.moomoo.com/0BmKSq",
       promoCode: "STARRYTRADER1",
       brandColor: "#FF7400",
+      rewardCopy:
+        "Qualifying signups receive up to S$100 in NVDA stock from Moomoo.",
       intro:
-        "StarryTrader is an official affiliate partner of Moomoo. To have a new account credited to the StarryTrader channel and qualify for the additional partner rewards, users must enter the designated deposit code STARRYTRADER1 during the account-opening flow, before making their first deposit.",
+        "StarryTrader is an official affiliate partner of Moomoo Singapore. Qualifying users who sign up with promo code STARRYTRADER1 and complete a first deposit of at least S$2,000 between 18 May and 18 August 2026 receive up to S$100 in NVDA stock from Moomoo.",
       steps: [
-        "Open a Moomoo account using the StarryTrader affiliate link below. Enter the promo code first, then make your deposit.",
+        "Open a Moomoo Singapore account using the StarryTrader affiliate link below. Enter the promo code first, then make your deposit.",
         'Inside the Moomoo app, search for "Special Deposit" and tap Go.',
         "Enter the promo code STARRYTRADER1.",
-        "Make a qualifying deposit after the promo code has been entered.",
+        "Make a first deposit of at least S$2,000 after the promo code has been entered.",
       ],
       // Compliance / risk posture for StarryTrader as a platform — independent of any specific
       // offer. Offer mechanics (eligibility, validity, regional availability, change-of-terms)
-      // live in `terms[]` below to avoid duplication.
+      // live in `terms[]` below to avoid duplication. Language tracks the General Disclaimers
+      // section of brokerage-partner-promotions-tcs.pdf.
       disclaimers: [
-        "Affiliate disclosure: StarryTrader receives compensation from Moomoo when users open and fund an account through this link. This does not change the terms or pricing offered to you, and it helps keep StarryTrader's education free.",
-        "Education only, not financial advice: StarryTrader is an education platform and is not a registered investment advisor. Nothing here is investment, tax, or legal advice.",
-        "Risk warning: All investing carries risk of loss, including loss of principal. Past performance does not indicate future results.",
+        "Affiliate disclosure: StarryTrader receives a standard commercial referral fee from Moomoo SG when a user opens or funds an account through the StarryTrader channel. This does not change the terms or pricing offered to you, and it helps keep StarryTrader's education free.",
+        "Education only, not financial advice: StarryTrader is not licensed under the Financial Advisers Act 2001 (Singapore) or the Securities and Futures Act 2001 (Singapore). Nothing on this page is investment advice, a recommendation, or a solicitation to transact in any product.",
+        "Risk warning: All investing carries risk of loss, including loss of principal. Past performance does not guarantee future results.",
+        "MAS notice: This advertisement has not been reviewed by the Monetary Authority of Singapore.",
       ],
-      // TODO(verify): the bullets below are best-effort placeholders modelled on the SingSaver
-      // offer pattern. Confirm exact dates, eligibility, stackability rules, and the canonical
-      // T&Cs URL against the Moomoo affiliate agreement before this section ships to production.
+      // Bullets summarise the StarryTrader x Moomoo SG Partner Promotion T&Cs
+      // (brokerage-partner-promotions-tcs.pdf, section 2). Keep these in sync with the PDF;
+      // the PDF is the binding document, not this copy.
       terms: [
-        "Offer valid for new Moomoo account holders who open and fund an account during the campaign window. Promotion availability is set by Moomoo.",
-        "Eligibility is limited to residents of regions where Moomoo is licensed to operate. Existing Moomoo customers do not qualify.",
-        "Promo code **STARRYTRADER1** must be entered in the Special Deposit screen before the first qualifying deposit is made. Codes entered after the first deposit cannot be applied retroactively.",
-        "This offer is not stackable with other Moomoo new-account promotions running concurrently.",
-        "Full [Terms and Conditions](https://www.moomoo.com/sg) apply. Moomoo reserves the right to amend or withdraw the offer at any time.",
+        "Promotion runs from **18 May 2026** to **18 August 2026**, both days inclusive. StarryTrader and Moomoo SG each reserve the right to extend, shorten, suspend, or terminate the period without prior notice.",
+        "Eligibility: open to **Residents of Singapore** (including Singaporeans, PRs, and EP / S Pass / work permit holders) who are New Moomoo SG Customers — either a first Moomoo SG account, or an existing Moomoo SG customer who has never made a prior deposit.",
+        "Qualifying action: open a Moomoo SG Universal Account through the StarryTrader channel, enter promo code **STARRYTRADER1** during the account opening process, and fund the account with a single deposit of at least **S$2,000** within the Promotion Period.",
+        "Reward: up to **S$100 in NVIDIA Corporation (NVDA) shares**, offered and fulfilled solely by Moomoo SG. The reward is non-transferable, non-refundable, and may be substituted with an equivalent at Moomoo SG's discretion. One reward per Eligible Customer.",
+        "Failure to enter the correct promo code at registration will result in ineligibility, even if all other conditions are met. Sign-ups via any other link or referral code will not be attributed to the StarryTrader channel.",
+        "Full [Terms and Conditions](/legal/brokerage-partner-promotions-tcs.pdf) apply. In the event of any inconsistency between this summary and the full T&Cs, the full T&Cs prevail.",
       ],
-      fullTermsUrl: "https://www.moomoo.com/sg",
+      fullTermsUrl: "/legal/brokerage-partner-promotions-tcs.pdf",
     },
     logoWidth: 436,
     logoHeight: 84,

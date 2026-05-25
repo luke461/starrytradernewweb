@@ -5,11 +5,11 @@ import { motion, type Variants } from "framer-motion";
 const principles = [
   {
     icon: SearchIcon,
-    text: "We choose partners on educational fit, not on payment.",
+    text: "We choose partners on educational fit first. Compensation does not buy a spot.",
   },
   {
-    icon: EyeOffIcon,
-    text: "We do not accept payment for placement. Anywhere.",
+    icon: ReceiptIcon,
+    text: "When a partner compensates us (for example, an affiliate commission), we say so on that partner's section.",
   },
   {
     icon: EyeIcon,
@@ -68,13 +68,13 @@ function SearchIcon() {
   );
 }
 
-function EyeOffIcon() {
+function ReceiptIcon() {
   return (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="M9.88 5.08A10.94 10.94 0 0 1 12 5c5 0 9.27 3.11 11 7-.39.86-.88 1.66-1.46 2.39" />
-      <path d="M6.61 6.61C4.31 8.07 2.7 10.34 2 12c1.73 3.89 6 7 11 7a10.94 10.94 0 0 0 5.43-1.43" />
-      <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
-      <line x1="2" y1="2" x2="22" y2="22" />
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+      <polyline points="14 2 14 8 20 8" />
+      <line x1="8" y1="13" x2="16" y2="13" />
+      <line x1="8" y1="17" x2="14" y2="17" />
     </svg>
   );
 }

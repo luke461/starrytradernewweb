@@ -7,7 +7,8 @@ import { WaveDivider } from "@/components/decoration/WaveDivider";
 import { Sparkle } from "@/components/decoration/Sparkle";
 import { PartnerSection } from "@/components/partners/PartnerSection";
 import { PartnerHeroLogos } from "@/components/partners/PartnerHeroLogos";
-import { TransparencyBand } from "@/components/partners/TransparencyBand";
+// Temporarily hidden — uncomment to restore the "How we work with partners" band.
+// import { TransparencyBand } from "@/components/partners/TransparencyBand";
 import { partners } from "@/content/partners";
 import { site } from "@/lib/site";
 
@@ -80,17 +81,21 @@ export default function PartnersPage() {
         </div>
       </section>
 
-      {/* 3.2 Transparency band */}
-      <WaveDivider to="pale" />
-      <TransparencyBand />
+      {/* 3.2 Transparency band — temporarily hidden. To restore: uncomment the
+          two lines below + the import up top, and revert the `enteringDarkFromLight`
+          assignment on the partner loop to include the `i === 0` case again. */}
+      {/* <WaveDivider to="pale" /> */}
+      {/* <TransparencyBand /> */}
 
       {/* 3.3 Partner sections (alternating dark / light) */}
       {orderedPartners.map((p, i) => {
         const surface: "dark" | "light" = i % 2 === 0 ? "dark" : "light";
         const prevWasLight = i > 0 && (i - 1) % 2 === 1;
         const prevWasDark = i > 0 && (i - 1) % 2 === 0;
-        // First partner is dark and follows the light transparency band.
-        const enteringDarkFromLight = i === 0 || prevWasLight;
+        // Transparency band is hidden, so partner 0 follows directly from the
+        // dark hero — no light-to-dark wave divider needed for i === 0. If you
+        // restore the band, change this back to: `i === 0 || prevWasLight`.
+        const enteringDarkFromLight = prevWasLight;
         const enteringLightFromDark = surface === "light" && prevWasDark;
         return (
           <div key={p.name}>

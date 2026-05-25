@@ -225,7 +225,10 @@ function AffiliateBlock({
   const brand = affiliate.brandColor;
   const brandSeparatorStyle = brand ? { color: brand } : undefined;
   const brandCtaStyle = brand
-    ? { backgroundColor: brand, boxShadow: `0 10px 24px -10px ${brand}99` }
+    ? {
+        backgroundColor: brand,
+        boxShadow: `0 18px 44px -14px ${brand}, 0 0 0 1px ${brand}55, 0 0 0 6px ${brand}1A`,
+      }
     : undefined;
   const brandDotStyle = brand ? { backgroundColor: brand } : undefined;
   const brandLabelStyle = brand ? { color: brand } : undefined;
@@ -303,17 +306,25 @@ function AffiliateBlock({
             )}
 
             <div>
+              <p
+                className="mb-3 flex w-fit items-center gap-1.5 font-display text-[11px] font-semibold uppercase tracking-[0.08em]"
+                style={brand ? { color: brand } : undefined}
+              >
+                <span aria-hidden>✦</span>
+                Get rewarded
+              </p>
               {affiliate.promoCode ? (
                 <AffiliateLink
                   href={affiliate.url}
                   promoCode={affiliate.promoCode}
                   partnerName={partnerName}
                   brandColor={brand}
+                  rewardCopy={affiliate.rewardCopy}
                   style={brandCtaStyle}
-                  className={`group/cta inline-flex items-center gap-2 rounded-full px-6 py-3 text-[15px] font-medium transition-all duration-300 hover:-translate-y-0.5 ${brand ? "text-white hover:brightness-110" : primaryCta}`}
+                  className={`group/cta inline-flex items-center gap-2.5 rounded-full px-8 py-4 text-[17px] font-semibold transition-all duration-300 hover:-translate-y-0.5 ${brand ? "text-white hover:brightness-110" : primaryCta}`}
                 >
                   Open a {partnerName} account
-                  <span aria-hidden className="inline-block transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/cta:translate-x-1">→</span>
+                  <span aria-hidden className="inline-block text-[18px] transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/cta:translate-x-1">→</span>
                 </AffiliateLink>
               ) : (
                 <a
@@ -321,12 +332,17 @@ function AffiliateBlock({
                   target="_blank"
                   rel="noopener noreferrer sponsored"
                   style={brandCtaStyle}
-                  className={`group/cta inline-flex items-center gap-2 rounded-full px-6 py-3 text-[15px] font-medium transition-all duration-300 hover:-translate-y-0.5 ${brand ? "text-white hover:brightness-110" : primaryCta}`}
+                  className={`group/cta inline-flex items-center gap-2.5 rounded-full px-8 py-4 text-[17px] font-semibold transition-all duration-300 hover:-translate-y-0.5 ${brand ? "text-white hover:brightness-110" : primaryCta}`}
                 >
                   Open a {partnerName} account
-                  <span aria-hidden className="inline-block transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/cta:translate-x-1">→</span>
+                  <span aria-hidden className="inline-block text-[18px] transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/cta:translate-x-1">→</span>
                 </a>
               )}
+              <p
+                className={`mt-3 text-[12px] ${onLight ? "text-ink-on-light-soft/75" : "text-ink-soft/70"}`}
+              >
+                Opens Moomoo in a new tab. Use code {affiliate.promoCode ?? "above"} at signup.
+              </p>
             </div>
           </div>
 
