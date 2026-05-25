@@ -11,8 +11,7 @@ const links = [
   { href: "/product", label: "What we’re building" },
   { href: "/about", label: "About" },
   { href: "/research", label: "The research" },
-  // Temporarily hidden — uncomment to restore the /partners nav entry.
-  // { href: "/partners", label: "Partners" },
+  { href: "/partners", label: "Partners" },
   { href: "/press", label: "Press" },
   { href: "/team", label: "Team" },
   { href: "/blog", label: "Blog" },

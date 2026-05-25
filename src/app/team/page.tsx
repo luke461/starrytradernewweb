@@ -5,12 +5,10 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Sparkle, Constellation } from "@/components/decoration/Sparkle";
 import { Reveal } from "@/components/decoration/Reveal";
 import { PlaneArc } from "@/components/decoration/PlaneArc";
-// Temporarily hidden — uncomment to restore the brokerage partners section below.
-// import { PartnerLogo } from "@/components/sections/HomePartners";
+import { PartnerLogo } from "@/components/sections/HomePartners";
 import { TeamOrgChart } from "@/components/sections/TeamOrgChart";
 import { FinalCta } from "@/components/sections/FinalCta";
-// Temporarily hidden — uncomment to restore the brokerage partners section below.
-// import { appPartners } from "@/content/home";
+import { appPartners } from "@/content/home";
 
 export const metadata: Metadata = {
   title: "The team",
@@ -40,8 +38,6 @@ export default function TeamPage() {
 
       <TeamOrgChart />
 
-      {/* Temporarily hidden — uncomment the brokerage partners section below
-          (and the PartnerLogo + appPartners imports up top) to restore.
       <section className="relative py-20 md:py-28">
         <div className="mx-auto max-w-5xl px-5 md:px-8">
           <Reveal>
@@ -63,7 +59,6 @@ export default function TeamPage() {
           </Reveal>
         </div>
       </section>
-      */}
 
       <section className="relative py-20 md:py-28">
         <div className="mx-auto max-w-5xl px-5 md:px-8">

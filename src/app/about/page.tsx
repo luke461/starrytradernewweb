@@ -5,8 +5,7 @@ import { WhyFree } from "@/components/about/WhyFree";
 import { WhatWeDo } from "@/components/about/WhatWeDo";
 import { AboutImpact } from "@/components/about/AboutImpact";
 import { Personas } from "@/components/about/Personas";
-// Temporarily hidden — uncomment to restore the about page partners section.
-// import { AboutPartners } from "@/components/about/AboutPartners";
+import { AboutPartners } from "@/components/about/AboutPartners";
 import { JoinMission } from "@/components/about/JoinMission";
 import { AboutContactSection } from "@/components/about/AboutContactSection";
 import { ClosingTagline } from "@/components/about/ClosingTagline";
@@ -26,8 +25,7 @@ export default function AboutPage() {
       <WhatWeDo />
       <AboutImpact />
       <Personas />
-      {/* Temporarily hidden — uncomment <AboutPartners /> below (and the import) to restore. */}
-      {/* <AboutPartners /> */}
+      <AboutPartners />
       <JoinMission />
       <AboutContactSection />
       <ClosingTagline />
