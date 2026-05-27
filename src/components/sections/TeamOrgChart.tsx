@@ -10,7 +10,7 @@ import { team, type TeamMember } from "@/content/home";
  *
  * Tier 1 — Andre Liu (CEO), solo, centred.
  * Tier 2 — two labelled subgroups in one row:
- *   • Operations & Product: Lucas (head) + Luke + Ava
+ *   • Operations & Product: Lucas (head) + Luke + Zen
  *   • Engineering: Sinclair + Yuan Feng (with the "Reports directly to
  *     the CEO" caption)
  *
@@ -24,17 +24,16 @@ export function TeamOrgChart() {
   const ceo = bySlug["andre-liu"];
   const ops = bySlug["lucas"];
   const luke = bySlug["luke"];
-  const ava = bySlug["ava"];
   const zen = bySlug["zen"];
   const sinclair = bySlug["sinclair"];
   const yuanFeng = bySlug["yuan-feng"];
-  if (!ceo || !ops || !luke || !ava || !zen || !sinclair || !yuanFeng) return null;
+  if (!ceo || !ops || !luke || !zen || !sinclair || !yuanFeng) return null;
 
   return (
     <section className="relative py-10 md:py-14">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <DesktopAndTablet ceo={ceo} ops={ops} luke={luke} ava={ava} zen={zen} sinclair={sinclair} yuanFeng={yuanFeng} />
-        <MobileStack people={[ceo, ops, luke, ava, zen, sinclair, yuanFeng]} />
+        <DesktopAndTablet ceo={ceo} ops={ops} luke={luke} zen={zen} sinclair={sinclair} yuanFeng={yuanFeng} />
+        <MobileStack people={[ceo, ops, luke, zen, sinclair, yuanFeng]} />
       </div>
     </section>
   );
@@ -48,13 +47,12 @@ type ChartProps = {
   ceo: TeamMember;
   ops: TeamMember;
   luke: TeamMember;
-  ava: TeamMember;
   zen: TeamMember;
   sinclair: TeamMember;
   yuanFeng: TeamMember;
 };
 
-function DesktopAndTablet({ ceo, ops, luke, ava, zen, sinclair, yuanFeng }: ChartProps) {
+function DesktopAndTablet({ ceo, ops, luke, zen, sinclair, yuanFeng }: ChartProps) {
   return (
     <div className="hidden space-y-6 md:block">
       {/* Tier 1 — CEO solo (Emmanuel hidden) */}
@@ -73,16 +71,13 @@ function DesktopAndTablet({ ceo, ops, luke, ava, zen, sinclair, yuanFeng }: Char
         </div>
       </SectionBand>
 
-      {/* Tier 3 — Luke + Ava + Zen as compact cards, side-by-side at lg+,
+      {/* Tier 3 — Luke + Zen as compact cards, side-by-side at lg+,
           stacked on tablet/mobile. */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Reveal delay={0.08}>
           <OrgCard member={luke} tier="leaf" layout="compact" />
         </Reveal>
         <Reveal delay={0.11}>
-          <OrgCard member={ava} tier="leaf" layout="compact" />
-        </Reveal>
-        <Reveal delay={0.14}>
           <OrgCard member={zen} tier="leaf" layout="compact" />
         </Reveal>
       </div>
