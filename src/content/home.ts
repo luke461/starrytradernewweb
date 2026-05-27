@@ -340,27 +340,6 @@ export const team: TeamMember[] = [
     ],
   },
   {
-    slug: "ava",
-    name: "Ava Luo",
-    role: "Head of Comms & Partnerships",
-    location: "Chicago, USA",
-    city: "Chicago",
-    avatar: "/team/ava.webp",
-    socials: { linkedin: "https://www.linkedin.com/in/ava-luo-757940243" },
-    summary:
-      "Ava Luo is the Head of Communications and Partnerships at StarryTrader. She is currently a student at Northwestern University studying journalism and economics with a minor in data science. Outside of school and StarryTrader, she enjoys smelling perfumes at department stores, baking her food cravings, and going on sidequests.",
-    tags: ["Northwestern", "Journalism", "Economics"],
-    reportsTo: "lucas",
-    responsibilities: [
-      "Leads all external communications — press releases, media pitches, and journalist relationships.",
-      "Manages StarryTrader's public relations strategy and secures coverage in fintech, education, and Gen Z publications.",
-      "Builds and maintains the institutional partnership pipeline: universities, high schools, community organisations, and credit unions.",
-      "Supports go-to-market through campus ambassador programmes and event coordination.",
-      "Handles inbound partnership enquiries from aligned financial institutions.",
-      "Works with the COO to ensure public-facing communications maintain StarryTrader's educational, non-advisory positioning.",
-    ],
-  },
-  {
     slug: "zen",
     name: "Zen Phang",
     role: "Strategy & Ops Associate",
