@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useMemo, useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, LayoutGroup } from "framer-motion";
 import { Card } from "@/components/ui/Card";
@@ -44,6 +45,28 @@ export default function BlogIndexPage() {
 
       <section className="relative pb-32">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
+          {/* Education-only disclaimer. Mirrored on the per-article page so
+              the same notice is visible whether a reader lands on the index
+              or jumps straight into a post. Voice tracks the "Education only,
+              not financial advice" disclosure used in partners.ts. */}
+          <div className="mb-10 flex items-start gap-4 rounded-2xl border border-starry-blue-light/20 bg-starry-blue-light/[0.04] px-6 py-5 sm:gap-5 sm:px-8 sm:py-6">
+            <span
+              aria-hidden
+              className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-starry-blue-light/50 bg-starry-blue-light/15 text-[15px] font-semibold text-starry-blue-light sm:h-8 sm:w-8 sm:text-[16px]"
+            >
+              !
+            </span>
+            <div>
+              <p className="font-display text-[17px] font-semibold leading-tight text-ink-primary sm:text-[19px]">
+                Education only, not financial advice.
+              </p>
+              <p className="mt-2 text-[15px] leading-relaxed text-ink-soft sm:text-[16px]">
+                Articles on the StarryTrader blog are written for informational and educational purposes.
+                Nothing here is investment advice, a recommendation, or a solicitation to transact.
+                Do your own research, and consider speaking to a licensed financial adviser before making any investment decision.
+              </p>
+            </div>
+          </div>
           <FilterBar value={filter} onChange={setFilter} />
 
           <LayoutGroup>
@@ -63,7 +86,19 @@ export default function BlogIndexPage() {
                   >
                     <Link href={`/blog/${post.slug}`} className="group block focus-visible:outline-none">
                       <Card interactive className="h-full !p-0 overflow-hidden">
-                        <div className={`aspect-[16/10] w-full bg-gradient-to-br ${coverGradients[post.cover]}`} />
+                        {post.coverImage ? (
+                          <div className="relative aspect-[16/10] w-full overflow-hidden">
+                            <Image
+                              src={post.coverImage}
+                              alt={post.coverImageAlt ?? ""}
+                              fill
+                              sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                              className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                            />
+                          </div>
+                        ) : (
+                          <div className={`aspect-[16/10] w-full bg-gradient-to-br ${coverGradients[post.cover]}`} />
+                        )}
                         <div className="p-7">
                           <div className="flex items-center gap-3">
                             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-starry-blue-light">{post.category}</p>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Card } from "@/components/ui/Card";
@@ -61,13 +62,77 @@ export default async function BlogPostPage({ params }: { params: Params }) {
 
       <div className="relative">
         <div className="mx-auto max-w-3xl px-5 md:px-8">
-          <div className={`mb-12 aspect-[16/8] w-full overflow-hidden rounded-[20px] bg-gradient-to-br ${coverGradients[post.cover]} flex items-end p-6`}>
-            <Sparkle size={28} />
-          </div>
+          {post.coverImage ? (
+            <figure className="mb-12">
+              <div className="relative aspect-[16/8] w-full overflow-hidden rounded-[20px]">
+                <Image
+                  src={post.coverImage}
+                  alt={post.coverImageAlt ?? ""}
+                  fill
+                  sizes="(min-width: 768px) 720px, 100vw"
+                  priority
+                  className="object-cover"
+                />
+              </div>
+              {post.coverImageCredit && (
+                <figcaption className="mt-3 text-center text-caption italic text-ink-muted">
+                  {post.coverImageCredit}
+                </figcaption>
+              )}
+            </figure>
+          ) : (
+            <div className={`mb-12 aspect-[16/8] w-full overflow-hidden rounded-[20px] bg-gradient-to-br ${coverGradients[post.cover]} flex items-end p-6`}>
+              <Sparkle size={28} />
+            </div>
+          )}
           <div className="prose">
             {post.body.map((para, i) => (
               <p key={i}>{para}</p>
             ))}
+          </div>
+
+          {post.references && post.references.length > 0 && (
+            <section className="mt-14">
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-starry-blue-light">
+                Sources
+              </p>
+              <ul className="mt-4 space-y-2.5">
+                {post.references.map((url) => (
+                  <li key={url} className="text-[14px] leading-relaxed">
+                    <a
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="break-all text-ink-soft underline decoration-white/15 underline-offset-2 transition-colors hover:text-starry-blue-light hover:decoration-starry-blue-light/40"
+                    >
+                      {url}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {/* Education-only disclaimer. Mirrored on /blog index so the same
+              notice is visible whether a reader lands on the index or jumps
+              straight into a post. Voice tracks partners.ts. */}
+          <div className="mt-14 flex items-start gap-4 rounded-2xl border border-starry-blue-light/20 bg-starry-blue-light/[0.04] px-6 py-5 sm:gap-5 sm:px-8 sm:py-6">
+            <span
+              aria-hidden
+              className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-starry-blue-light/50 bg-starry-blue-light/15 text-[15px] font-semibold text-starry-blue-light sm:h-8 sm:w-8 sm:text-[16px]"
+            >
+              !
+            </span>
+            <div>
+              <p className="font-display text-[17px] font-semibold leading-tight text-ink-primary sm:text-[19px]">
+                Education only, not financial advice.
+              </p>
+              <p className="mt-2 text-[15px] leading-relaxed text-ink-soft sm:text-[16px]">
+                Articles on the StarryTrader blog are written for informational and educational purposes.
+                Nothing here is investment advice, a recommendation, or a solicitation to transact.
+                Do your own research, and consider speaking to a licensed financial adviser before making any investment decision.
+              </p>
+            </div>
           </div>
         </div>
       </div>
