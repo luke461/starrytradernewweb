@@ -144,6 +144,34 @@ export const partners: Partner[] = [
       "Most retail-investing education content is US-centric. uSMART's regional reach lets StarryTrader teach learners in Asia-Pacific markets in their own market context, not in translation.",
     whatLearnersGet:
       "Education that includes the markets they actually invest in. Stock examples and market cycle modules that draw from Hong Kong, Singapore, and US data. A pathway to act on what they learn through a regulated regional broker when they choose to.",
+    affiliate: {
+      url: "https://m.usmartsg.com/promo/overseas/sg-register.html?langType=3&HCode=nyegxx#/marketing-register",
+      promoCode: "nyegxx",
+      // No `brandColor` for now — CTA + accents fall back to the StarryTrader
+      // violet/blue palette until uSMART's official brand hex is supplied.
+      // No `rewardCopy` — uSMART has no user-facing promotional reward; this
+      // is a standing referral relationship, not a time-bound offer.
+      intro:
+        "StarryTrader is an affiliate partner of uSMART. We educate users on investing fundamentals and refer them to uSMART when they're ready to open a brokerage account. New users who sign up through the link below, or enter promo code nyegxx during registration, are tracked as a StarryTrader referral.",
+      steps: [
+        "Open a uSMART account using the StarryTrader affiliate link below, or enter promo code nyegxx during the registration flow.",
+        "Complete the standard uSMART identity verification and account opening process.",
+        "Once approved, you can begin investing across uSMART's available markets including Hong Kong, US, Singapore, and China A-shares.",
+      ],
+      // Same compliance posture as Moomoo, retargeted to uSMART. The internal
+      // 30% net-profit referral economics from the signed agreement are not
+      // surfaced here — only the generic "standard commercial referral fee"
+      // language, matching how Moomoo's disclosure is worded.
+      disclaimers: [
+        "Affiliate disclosure: StarryTrader receives a standard commercial referral fee from uSMART when a user opens or funds an account through the StarryTrader channel. This does not change the terms or pricing offered to you, and it helps keep StarryTrader's education free.",
+        "Education only, not financial advice: StarryTrader is not licensed under the Financial Advisers Act 2001 (Singapore) or the Securities and Futures Act 2001 (Singapore). Nothing on this page is investment advice, a recommendation, or a solicitation to transact in any product.",
+        "Risk warning: All investing carries risk of loss, including loss of principal. Past performance does not guarantee future results.",
+        "MAS notice: This advertisement has not been reviewed by the Monetary Authority of Singapore.",
+      ],
+      // No `terms` / `fullTermsUrl` — there is no user-facing offer with
+      // mechanics to publish. AffiliateTermsAndConditions is gated on this
+      // field so the collapsible card simply won't render.
+    },
     logoWidth: 309,
     logoHeight: 55,
   },
