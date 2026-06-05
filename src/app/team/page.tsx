@@ -68,12 +68,12 @@ export default function TeamPage() {
                 <Sparkle size={28} />
                 <div>
                   <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-starry-blue-light">How we work</p>
-                  <h2 className="mt-3 text-sub text-ink-primary">Singapore and Chicago. Thirteen hours apart. Always working.</h2>
+                  <h2 className="mt-3 text-sub text-ink-primary">Singapore, Pennsylvania, and Chicago. Always working.</h2>
                   <p className="mt-5 text-body text-ink-soft">
-                    The company started in a National Service bunk. The product launched on the App Store before its founder had finished his first semester at university. Today we operate as one team across two timezones, which means somebody is always thinking about the product. The work never stops feeling like the early days.
+                    The company started in a National Service bunk. The product launched on the App Store before its founder had finished his first semester at university. Today we operate as one team across three timezones, which means somebody is always thinking about the product. The work never stops feeling like the early days.
                   </p>
                   <p className="mt-3 text-body text-ink-soft">
-                    The dual-city setup is not a logistics quirk. It is a feature. We get the design rigor and academic depth of two great research universities (NUS School of Computing and Northwestern). We get the cultural breadth of two of the most ambitious cities in the world. We get the practical advantage of a continuous build cycle.
+                    The multi-city setup is not a logistics quirk. It is a feature. We get the design rigor and academic depth of two great research universities (NUS School of Computing and Drexel). We get the cultural breadth of three of the most ambitious cities in the world. We get the practical advantage of a continuous build cycle.
                   </p>
                 </div>
               </div>
