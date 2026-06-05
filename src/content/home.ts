@@ -300,12 +300,12 @@ export const team: TeamMember[] = [
     slug: "lucas",
     name: "Lucas Cheah",
     role: "Chief Operating Officer (COO) & Head of Product",
-    location: "Australia",
+    location: "Pennsylvania",
     city: "Other",
     avatar: "/team/lucas.webp",
     socials: { linkedin: "https://www.linkedin.com/in/lucas-cheah-158a12358" },
     summary:
-      "Lucas Cheah is the COO and Head of Product at StarryTrader, where he leads product strategy and operations. A finance and economics student, Lucas brings a rare combination of entrepreneurial drive and institutional credibility with experience spanning investment banking, venture capital, and YouTube partnerships. Outside of work, Lucas enjoys reading, playing basketball, video games, and spending time with his loved ones.",
+      "Lucas Cheah is the COO and Head of Product at StarryTrader, where he leads product strategy and operations. A finance and economics student recently committed to Drexel University in Pennsylvania, Lucas brings a rare combination of entrepreneurial drive and institutional credibility with experience spanning investment banking, venture capital, and YouTube partnerships. Once on campus, he will be setting up StarryTrader's Pennsylvania operations. Outside of work, Lucas enjoys reading, playing basketball, video games, and spending time with his loved ones.",
     tags: ["Finance", "Investment Banking", "Venture Capital"],
     reportsTo: "andre-liu",
     responsibilities: [

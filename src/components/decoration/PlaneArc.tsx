@@ -9,8 +9,9 @@ interface PlaneArcProps {
 }
 
 /**
- * Scroll-driven plane animation tracing a curved dotted arc between
- * Singapore and Chicago. Same component, two sizing variants:
+ * Scroll-driven plane animation tracing a curved dotted arc from
+ * Singapore to Chicago, with a Pennsylvania waypoint at the arc apex.
+ * Same component, two sizing variants:
  *
  *   - "home" — 120/160px tall, sits inside the home page TeamTeaser
  *   - "team" — 140/180px tall, sits inside the /team hero
@@ -21,7 +22,7 @@ interface PlaneArcProps {
  * rotates to match the direction of travel.
  *
  * Decorative only: aria-hidden, pointer-events: none. The Singapore /
- * Chicago meaning is conveyed in the surrounding copy.
+ * Pennsylvania / Chicago meaning is conveyed in the surrounding copy.
  *
  * Reduced-motion fallback: parks the plane mid-flight (50%) and skips
  * the rAF loop entirely, so no scroll listeners are attached.
@@ -42,7 +43,7 @@ export function PlaneArc({ variant = "home" }: PlaneArcProps) {
     if (!stage || !flightPath || !flightPathProgress || !planeGroup || !plane) return;
 
     let pathLength = flightPath.getTotalLength();
-    let easedProgress = 0.5;
+    let easedProgress = 0;
     let rafId: number | null = null;
     let resizeTimeout: number | null = null;
 
@@ -67,21 +68,32 @@ export function PlaneArc({ variant = "home" }: PlaneArcProps) {
       const stageTop = stageRect.top + window.scrollY;
       const stageHeight = stageRect.height;
       const viewportHeight = window.innerHeight;
-      const scrollStart = stageTop - viewportHeight * 0.85;
+      // Clamp scrollStart to >= 0 so when the stage is near the top of the
+      // page (e.g. the /team hero), the plane starts at Singapore at scrollY=0
+      // instead of jumping mid-arc because the section was already partially
+      // visible before any scroll happened.
+      const scrollStart = Math.max(stageTop - viewportHeight * 0.85, 0);
       const scrollEnd = stageTop + stageHeight - viewportHeight * 0.15;
       const totalScrollRange = scrollEnd - scrollStart;
-      if (totalScrollRange <= 0) return 0.5;
+      if (totalScrollRange <= 0) return 0;
       const raw = (window.scrollY - scrollStart) / totalScrollRange;
       return Math.max(0, Math.min(1, raw));
     };
 
     setupPath();
-    updatePlanePosition(0.5);
+    // Initialise easedProgress to the current scroll position so the plane
+    // is rendered at its true target on first paint (no visible ease-in from
+    // a hardcoded midpoint when the user lands at the top of the page).
+    easedProgress = getProgressFromScroll();
+    updatePlanePosition(easedProgress);
 
     const prefersReducedMotion =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReducedMotion) {
+      // Park at the geometric midpoint (Pennsylvania) for reduced-motion
+      // users so the plane reads as "in flight" without animating.
+      updatePlanePosition(0.5);
       return;
     }
 
@@ -142,6 +154,18 @@ export function PlaneArc({ variant = "home" }: PlaneArcProps) {
           style={{ filter: "drop-shadow(0 0 6px rgba(127, 200, 255, 0.6))" }}
         />
 
+        {/* Pennsylvania waypoint at the arc apex (t=0.5 point of the
+            bezier "M 60 100 Q 600 -20 1140 100" = (600, 40)). Smaller
+            than the endpoints so SG/Chicago still read as primary. */}
+        <circle cx={600} cy={40} r={10} fill="none" stroke="#7FC8FF" strokeWidth="1" opacity="0.35" />
+        <circle
+          cx={600}
+          cy={40}
+          r={4}
+          fill="#7FC8FF"
+          style={{ filter: "drop-shadow(0 0 5px rgba(127, 200, 255, 0.55))" }}
+        />
+
         {/* Base path: faint dotted line for the full route */}
         <path
           ref={flightPathRef}
@@ -189,6 +213,13 @@ export function PlaneArc({ variant = "home" }: PlaneArcProps) {
        *  squash <text> non-uniformly on narrow phones). */}
       <span className="pointer-events-none absolute left-[5%] top-[68%] -translate-x-1/2 select-none whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.06em] text-ink-soft sm:text-[11px] md:text-[12px]">
         Singapore
+      </span>
+      {/* Pennsylvania label above the arc apex (dot center is at
+          ~20% of container height — the SVG midpoint y=40 of the 200-unit
+          viewBox). Translate-y-full so the label sits fully above the dot
+          ring instead of overlapping it on shorter "home" variant. */}
+      <span className="pointer-events-none absolute left-[50%] top-[15%] -translate-x-1/2 -translate-y-full select-none whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.06em] text-ink-soft sm:text-[11px] md:text-[12px]">
+        Pennsylvania
       </span>
       <span className="pointer-events-none absolute left-[95%] top-[68%] -translate-x-1/2 select-none whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.06em] text-ink-soft sm:text-[11px] md:text-[12px]">
         Chicago
