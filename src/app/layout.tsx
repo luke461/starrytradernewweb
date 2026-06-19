@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     title: "StarryTrader. Investing, explained. For everyone. For free.",
     description: "Free, non-profit financial education for the generation finance forgot.",
   },
-  icons: { icon: "/brand/starrytrader-logo-light.png" },
+  // Icons are handled by the app/icon.png and app/apple-icon.png file conventions.
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
