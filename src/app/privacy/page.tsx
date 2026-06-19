@@ -126,6 +126,20 @@ export default function PrivacyPage() {
             <div className="max-w-[720px]">
               <PrivacyBody sections={c.fullNotice.sections} />
 
+              {/* Account deletion pointer. Real link, since PrivacyBody renders plain text only. */}
+              <div className="mt-12 rounded-2xl border border-starry-violet-soft/25 bg-white px-6 py-5">
+                <p className="text-[16px] leading-[1.7] text-ink-on-light md:text-[17px]">
+                  To delete your account and request erasure of your data, see our{" "}
+                  <Link
+                    href="/account-deletion"
+                    className="font-medium text-starry-violet-deep underline decoration-starry-violet-soft/50 underline-offset-2 transition-colors hover:text-starry-violet"
+                  >
+                    account deletion page
+                  </Link>
+                  .
+                </p>
+              </div>
+
               {/* Layer 3: Definitions and details */}
               <details className="group mt-16 rounded-2xl border border-starry-violet-soft/25 bg-white">
                 <summary className="flex min-h-[56px] cursor-pointer items-center justify-between gap-3 rounded-2xl px-6 py-4 text-[15px] font-medium text-ink-on-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-starry-blue-light marker:hidden [&::-webkit-details-marker]:hidden">
