@@ -39,6 +39,7 @@ const cols = [
       { label: "Funding", href: "/funding" },
       { label: "Terms", href: "/terms" },
       { label: "Privacy", href: "/privacy" },
+      { label: "Delete account", href: "/account-deletion" },
     ],
   },
 ];
